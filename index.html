@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Tracker - Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📍 Location Tracker Dashboard</h1>
+            <p>Create tracking links and view locations</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('create')">Create Link</button>
+            <button class="tab-btn" onclick="showTab('view')">View Locations</button>
+        </div>
+
+        <!-- Create Link Tab -->
+        <div id="create-tab" class="tab-content active">
+            <div class="card">
+                <h2>Generate Tracking Link</h2>
+                <div class="form-group">
+                    <label for="link-name">Link Name (Optional)</label>
+                    <input type="text" id="link-name" placeholder="e.g., John's Link">
+                </div>
+                <div class="form-group">
+                    <label for="custom-message">Custom Message (Optional)</label>
+                    <textarea id="custom-message" placeholder="This message will be shown to the visitor" rows="3"></textarea>
+                </div>
+                <button class="btn-primary" onclick="generateLink()">Generate Link</button>
+                
+                <div id="generated-link" class="generated-link" style="display: none;">
+                    <h3>Your Tracking Link:</h3>
+                    <div class="link-box">
+                        <input type="text" id="tracking-url" readonly>
+                        <button class="btn-copy" onclick="copyLink()">Copy</button>
+                    </div>
+                    <p class="note">Send this link to track the recipient's location accurately.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- View Locations Tab -->
+        <div id="view-tab" class="tab-content">
+            <div class="card">
+                <h2>Tracked Locations</h2>
+                <button class="btn-primary" onclick="loadLocations()">Refresh</button>
+                <div id="locations-list" class="locations-list">
+                    <p class="loading">Click refresh to load locations...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-server.js"></script>
+</body>
+</html>
